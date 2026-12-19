@@ -41,7 +41,7 @@ You need to be signed in to GitHub **as `ishakay03`** (Isha's account), or be ad
 
 Everything you'd normally change lives in `assets/js/data.js`:
 
-- `SITE.email` — add an email to make "Get in touch" open a mail draft. Until then it opens Isha's Behance profile.
+- `SITE.email` — the address listed in the footer. The Behance and Email buttons in the contact section are in `index.html`.
 - `SITE.linkedin` — optional.
 - Each project: `title`, `sub` (one-line description), `kind`, `brief`, `response`, `specs` (the facts table), `note`, `images` (in page order).
 - To add a project: copy an existing block, change it, run `python3 tools/download_images.py` to copy its images into `assets/img/`, then run `python3 tools/make_pages.py` to create its page.

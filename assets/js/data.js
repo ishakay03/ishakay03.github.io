@@ -12,7 +12,7 @@
 */
 window.SITE = {
   name: 'Isha Kaydalwar',
-  email: '',            // e.g. 'isha@example.com' — shows a mail link when filled in
+  email: 'ishakay201@gmail.com', // shown in the footer; the contact buttons are in index.html
   linkedin: '',         // full LinkedIn URL, optional
   behance: 'https://www.behance.net/ishakaydalwar',
   github: 'https://github.com/ishakay03',

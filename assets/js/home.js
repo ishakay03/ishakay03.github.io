@@ -1,6 +1,6 @@
 /* Home page */
 (() => {
-  const { ROOT, RM, esc, img, src, fallback, ref, reveal, flip, lines, rise, splitWords, watch, addParallax, addPin, pointer } = window.IK;
+  const { ROOT, RM, esc, img, src, fallback, ref, reveal, flip, lines, rise, splitWords, watch, addParallax, addPin, pointer, lenis } = window.IK;
   const P = window.PROJECTS || [];
   const bySlug = s => P.find(p => p.slug === s) || {};
   const url = p => `${ROOT}work/${p.slug}/`;
@@ -133,21 +133,63 @@
     });
   }
 
-  /* ---------- Process: track moves sideways while pinned ---------- */
+  /* ---------- Process: one step per scroll ----------
+     Desktop: the section is pinned. Each step gets a screen's worth of scrolling;
+     the big image slides across and grows out of a rounded frame, the step's
+     title flips up, and scrolling settles on the nearest step when you stop.
+     Phones: the steps simply stack, image above text. */
   const proc = document.querySelector('.process');
   if (proc) {
-    const track = proc.querySelector('.track');
+    const steps = [...proc.querySelectorAll('.pc')];
+    const figs = [...proc.querySelectorAll('.pf')];
+    const items = [...proc.querySelectorAll('.psteps li')];
+    const track = proc.querySelector('.ptrack');
+    const count = proc.querySelector('.pcount');
     const bar = proc.querySelector('.bar i');
-    proc.querySelectorAll('.step').forEach((s, i) => {
-      reveal(s.querySelector('.ph'), i * 0.1);
-      flip(s.querySelector('h3'));
-    });
-    addPin(proc, (p, r, vh, vw) => {
-      if (vw <= 900) return;
-      const dist = Math.max(0, track.scrollWidth - vw);
-      track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+    const n = steps.length;
+    const desktop = () => innerWidth > 900;
+    const pad = k => String(k).padStart(2, '0');
+    steps.forEach(s => splitWords(s.querySelector('h3')));
+    if (!desktop()) steps.forEach(s => { watch(s.querySelector('h3')); reveal(s.querySelector('.mimg')); });
+
+    let cur = -1;
+    const show = i => {
+      if (i === cur) return;
+      cur = i;
+      steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.querySelector('h3').classList.toggle('in', k === i); });
+      figs.forEach((f, k) => f.classList.toggle('on', k === i));
+      items.forEach((li, k) => li.classList.toggle('on', k === i));
+      track.style.transform = `translate3d(calc(${-i} * (100% + 24px)), 0, 0)`;
+      if (count) count.textContent = `${pad(i + 1)} / ${pad(n)}`;
+    };
+    const stepTop = i => proc.getBoundingClientRect().top + scrollY + i * (proc.offsetHeight - innerHeight) / (n - 1);
+
+    addPin(proc, p => {
+      if (!desktop()) return;
+      show(Math.min(n - 1, Math.round(p * (n - 1))));
       if (bar) bar.style.transform = `scaleX(${p.toFixed(3)})`;
     });
+
+    // Click a step name to go to it
+    items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => {
+      if (lenis) lenis.scrollTo(stepTop(k), { duration: 1.2 }); else scrollTo({ top: stepTop(k), behavior: RM ? 'auto' : 'smooth' });
+    }));
+
+    // When scrolling stops part-way between steps, settle on the nearest one
+    if (lenis) {
+      let idle;
+      lenis.on('scroll', () => {
+        clearTimeout(idle);
+        idle = setTimeout(() => {
+          if (!desktop()) return;
+          const total = proc.offsetHeight - innerHeight;
+          const p = -proc.getBoundingClientRect().top / total;
+          if (p <= 0.02 || p >= 0.98) return;
+          const target = stepTop(Math.round(p * (n - 1)));
+          if (Math.abs(target - scrollY) > 4) lenis.scrollTo(target, { duration: 0.9 });
+        }, 180);
+      });
+    }
   }
 
   /* ---------- Index of every project ---------- */

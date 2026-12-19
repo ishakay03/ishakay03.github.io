@@ -49,7 +49,7 @@ TEMPLATE = """<!DOCTYPE html>
     <a href="../../#work" aria-current="page">Work</a>
     <a href="../../#process">Process</a>
     <a href="../../#index">Index</a>
-    <a href="../../#about">About</a>
+    <a href="../../#about">About me</a>
   </nav>
   <a class="btn sec sm" href="../../#contact">Contact</a>
 </header>
