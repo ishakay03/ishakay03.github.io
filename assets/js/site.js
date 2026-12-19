@@ -210,7 +210,7 @@
   const fe = document.getElementById('foot-else');
   if (fe) {
     const items = [['Behance', SITE.behance], ['GitHub', SITE.github], ['LinkedIn', SITE.linkedin]].filter(x => x[1]);
-    if (SITE.email) items.unshift([SITE.email, 'mailto:' + SITE.email]);
+    if (SITE.email) items.unshift(['Email', 'mailto:' + SITE.email]); // opens the visitor's mail app; the address itself isn't shown
     fe.innerHTML = items.map(([t, u]) => `<li><a href="${esc(u)}" ${u.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${esc(t)}</a></li>`).join('');
   }
   const yr = document.getElementById('year');
