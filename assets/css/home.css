@@ -66,47 +66,52 @@
    next step and grows out of a rounded frame; the step text on the left follows. */
 .process { position: relative; height: 400vh; }
 .process .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; padding-top: 64px; }
-.pgrid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(32px, 5vw, 96px); align-items: stretch; width: 100%; }
-.ptext { display: flex; flex-direction: column; justify-content: space-between; height: min(76vh, 760px); }
-.pintro { margin: 16px 0 0; color: var(--mute); max-width: 40ch; }
-.psteps { list-style: none; margin: 28px 0 0; padding: 0; }
-.psteps button { position: relative; display: flex; align-items: baseline; gap: 16px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--dim); font-size: 15px; font-weight: 650; font-stretch: 110%; letter-spacing: .02em; text-transform: uppercase; text-align: left; cursor: pointer; transition: color .4s; }
+.pgrid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 96px); align-items: center; width: 100%; }
+.ptext { display: flex; flex-direction: column; container-type: inline-size; }
+.ptext .h2 { font-size: min(64px, 4.6vw, 7.5vh); }
+.pintro { margin: min(16px, 1.6vh) 0 0; color: var(--mute); max-width: 40ch; }
+.psteps { list-style: none; margin: min(28px, 3vh) 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+.psteps button { position: relative; display: flex; align-items: baseline; gap: 16px; width: 100%; padding: min(12px, 1.3vh) 0 min(12px, 1.3vh) 18px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--dim); font-size: 15px; font-weight: 650; font-stretch: 110%; letter-spacing: .02em; text-transform: uppercase; text-align: left; cursor: pointer; transition: color .4s; }
 .psteps button span { font-size: 12px; letter-spacing: .04em; }
-.psteps button::after { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--expo); }
+/* The current step is marked by a blue bar inside its own row */
+.psteps button::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; background: var(--blue); transform: scaleY(0); transition: transform .6s var(--expo); }
 .psteps button:hover { color: var(--soft); }
 .psteps .on button { color: #fff; }
 .psteps .on button span { color: var(--blue); }
-.psteps .on button::after { transform: scaleX(1); }
-.pcopy { position: relative; flex: 1; min-height: 230px; margin-top: 24px; }
-.pc { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.psteps .on button::before { transform: scaleY(1); }
+/* Every step's copy sits in the same grid cell, so the block is as tall as the longest one */
+.pcopy { display: grid; margin-top: min(36px, 4vh); }
+.pc { grid-area: 1 / 1; align-self: end; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .pc.on { opacity: 1; visibility: visible; transition: opacity .2s; }
 .pc .n { color: var(--blue); font-size: 13px; font-weight: 600; }
-.pc h3 { margin: 10px 0 16px; font-size: clamp(44px, 5.6vw, 96px); font-weight: 700; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.035em; line-height: .9; }
+.pc h3 { margin: 10px 0 min(16px, 1.8vh); font-size: min(13cqi, 96px, 11vh); font-weight: 700; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.035em; line-height: .9; }
 .pc p { margin: 0; color: var(--soft); font-size: clamp(16px, 1.3vw, 19px); max-width: 40ch; }
 html.js .pc p { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .8s var(--p2) .3s, transform .9s var(--p2) .3s; }
 html.js .pc.on p { opacity: 1; transform: none; }
 .pc .mimg { display: none; }
 .pstage { position: relative; height: min(76vh, 760px); overflow: hidden; }
 .ptrack { display: flex; gap: 24px; height: 100%; transition: transform 1.2s var(--expo); will-change: transform; }
-.pf { flex: 0 0 100%; height: 100%; margin: 0; background: #fff; clip-path: inset(10% 10% 10% 10% round 60px); opacity: .3; transition: clip-path 1.4s var(--p4), opacity .8s; }
+.pf { flex: 0 0 100%; height: calc(100% - 3px); margin: 0; background: #fff; clip-path: inset(10% 10% 10% 10% round 60px); opacity: .3; transition: clip-path 1.4s var(--p4), opacity .8s; }
 .pf.on { clip-path: inset(0 0 0 0 round 0); opacity: 1; }
 .pf img { width: 100%; height: 100%; object-fit: contain; padding: clamp(10px, 1.6vw, 24px); transform: scale(1.08); transition: transform 1.8s var(--p4); }
 .pf.on img { transform: none; }
-.pcount { position: absolute; right: 0; bottom: 0; padding: 10px 14px; background: #000; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
-.bar { position: absolute; left: var(--pad); right: var(--pad); bottom: 28px; height: 1px; background: var(--line); }
-.bar i { display: block; height: 100%; width: 100%; background: var(--blue); transform-origin: left; transform: scaleX(0); }
+.pcount { position: absolute; right: 0; bottom: 3px; padding: 10px 14px; background: #000; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+/* Progress line runs along the bottom edge of the image, clear of the text */
+.pstage .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .12); }
+.pstage .bar i { display: block; height: 100%; width: 100%; background: var(--blue); transform-origin: left; transform: scaleX(0); }
 @media (max-width: 900px) {
   .process { height: auto; }
   .process .pin { position: static; display: block; height: auto; padding: 90px 0; }
   .pgrid { grid-template-columns: 1fr; }
-  .ptext, .pstage { height: auto; }
+  .ptext .h2 { font-size: clamp(34px, 9vw, 52px); }
   .pstage, .psteps, .bar { display: none; }
   .pcopy { min-height: 0; }
-  .pc { position: static; opacity: 1; visibility: visible; margin-top: 56px; }
+  .pcopy { display: block; }
+  .pc { opacity: 1; visibility: visible; margin-top: 56px; }
   html.js .pc p { opacity: 1; transform: none; }
   .pc .mimg { display: block; margin: 0 0 22px; background: #fff; }
   .pc .mimg img { width: 100%; }
-  .pc h3 { font-size: clamp(36px, 10vw, 56px); }
+  .pc h3 { font-size: clamp(36px, 11cqi, 56px); }
 }
 
 /* Index of every project */
